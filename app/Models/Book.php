@@ -52,4 +52,10 @@ class Book extends Model
             'stock_quantity' => 'integer',
         ];
     }
+
+    
+    public function favorites()
+    {
+    return $this->hasMany(Favorite::class);
+   }
 }

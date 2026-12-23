@@ -1,0 +1,5 @@
+[Wed Dec 23 18:46:04 2026] 127.0.0.1:59853 [POST] URI: /api/favorites
+[Wed Dec 23 18:46:37 2026] 127.0.0.1:59856 [POST] URI: /api/favorites
+[Wed Dec 23 18:47:15 2026] 127.0.0.1:59860 [POST] URI: /api/favorites
+[Wed Dec 23 18:48:09 2026] 127.0.0.1:59862 [GET] URI: /api/favorites
+[Wed Dec 23 18:48:47 2026] 127.0.0.1:59866 [DELETE] URI: /api/favorites/1
