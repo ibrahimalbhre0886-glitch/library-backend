@@ -2,25 +2,16 @@
 
 namespace App\Http\Requests\User;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class LoanStoreRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
@@ -31,21 +22,18 @@ class LoanStoreRequest extends FormRequest
                 'required',
                 'integer',
                 'distinct',
-                Rule::exists('books', 'id')
-                    ->whereNull('deleted_at'),
+                Rule::exists('books', 'id')->whereNull('deleted_at'),
             ],
-
             'items.*.quantity' => [
                 'required',
                 'integer',
                 'min:1',
-                'max:2147483647'
+                'max:2147483647',
             ],
-
             'items.*.return_date' => [
                 'required',
                 'date_format:Y-m-d',
-                'after:today'
+                'after:today',
             ],
         ];
     }
