@@ -3,6 +3,7 @@
 namespace App\Http\Requests\User;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class FavoriteStoreRequest extends FormRequest
 {
@@ -14,7 +15,11 @@ class FavoriteStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'book_id' => ['required', 'integer', 'exists:books,id'],
+            'book_id' => [
+                'required',
+                'integer',
+                Rule::exists('books', 'id')->whereNull('deleted_at'),
+            ],
         ];
     }
 }

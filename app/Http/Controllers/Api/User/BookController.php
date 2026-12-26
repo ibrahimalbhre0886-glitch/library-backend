@@ -12,6 +12,7 @@ class BookController extends Controller
     public function index(Request $request)
     {
         $books = Book::with(['author', 'category', 'images'])
+            ->where('stock_quantity', '>', 0)
             ->latest()
             ->paginate(10);
 
