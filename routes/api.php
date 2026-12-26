@@ -9,4 +9,3 @@ Route::get('/user', function (Request $request) {
 
 require __DIR__.'/Admin.php';
 require __DIR__.'/Auth.php';
-require __DIR__.'/User.php';
